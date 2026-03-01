@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Backend API with MongoDB Atlas
 
-## Getting Started
+A modern backend API built with [Next.js](https://nextjs.org) and [MongoDB Atlas](https://www.mongodb.com/cloud/atlas), using TypeScript and the App Router.
 
-First, run the development server:
+## Features
+
+- REST API endpoints for User management
+- MongoDB Atlas integration with Mongoose
+- TypeScript for type safety
+- ESLint and code quality tools
+- Health check endpoint
+- Error handling and validation
+
+## Prerequisites
+
+- Node.js 18+
+- npm or yarn
+- MongoDB Atlas account (free tier available at https://www.mongodb.com/cloud/atlas)
+
+## Setup Instructions
+
+### 1. Create MongoDB Atlas Cluster
+
+1. Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+2. Create a free account or sign in
+3. Create a new project and cluster
+4. Add a database user with username and password
+5. Configure IP whitelist (or allow access from anywhere: 0.0.0.0/0)
+6. Get your connection string from "Connect" → "Drivers"
+
+### 2. Configure Environment Variables
+
+Copy the example environment file and add your MongoDB URI:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local` and add your MongoDB connection string:
+
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority
+```
+
+### 3. Install Dependencies
+
+Dependencies are already installed, but if you need to reinstall:
+
+```bash
+npm install
+```
+
+### 4. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The API will be available at `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Health Check
+- **GET** `/api/health` - Check if API is running and connected to MongoDB
+
+### Users
+- **GET** `/api/users` - Get all users
+- **POST** `/api/users` - Create a new user
+- **GET** `/api/users/[id]` - Get a specific user
+- **PUT** `/api/users/[id]` - Update a user
+- **DELETE** `/api/users/[id]` - Delete a user
+
+## Example API Requests
+
+### Get All Users
+```bash
+curl http://localhost:3000/api/users
+```
+
+### Create a User
+```bash
+curl -X POST http://localhost:3000/api/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password123"
+  }'
+```
+
+### Get Specific User
+```bash
+curl http://localhost:3000/api/users/[USER_ID]
+```
+
+### Update User
+```bash
+curl -X PUT http://localhost:3000/api/users/[USER_ID] \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jane Doe",
+    "email": "jane@example.com"
+  }'
+```
+
+### Delete User
+```bash
+curl -X DELETE http://localhost:3000/api/users/[USER_ID]
+```
+
+## Project Structure
+
+```
+src/
+├── app/
+│   └── api/
+│       ├── users/
+│       │   ├── route.ts          # Users list and create
+│       │   └── [id]/
+│       │       └── route.ts      # Individual user operations
+│       └── health/
+│           └── route.ts          # Health check endpoint
+├── models/
+│   └── User.ts                   # MongoDB User schema
+└── lib/
+    └── mongodb.ts                # MongoDB connection utility
+```
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Mongoose Documentation](https://mongoosejs.com)
+- [MongoDB Atlas Documentation](https://docs.atlas.mongodb.com)
